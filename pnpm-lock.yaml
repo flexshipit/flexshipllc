@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@hummingbirdui/hummingbird':
+        specifier: ^1.4.1
+        version: 1.4.1(@popperjs/core@2.11.8)
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.19)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -171,6 +174,11 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
+
+  '@hummingbirdui/hummingbird@1.4.1':
+    resolution: {integrity: sha512-CDSgFF196i4SqvIIvtqwRsF1VJi7eLAw7Aa0OmZu6SesYFaUc57BZAU/Gh3kKRX2703erTiCmNFqrCfEkCSrrA==}
+    peerDependencies:
+      '@popperjs/core': ^2.11.8
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -502,6 +510,9 @@ packages:
   '@nolyfill/is-core-module@1.0.39':
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
+
+  '@popperjs/core@2.11.8':
+    resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
 
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
@@ -2156,6 +2167,10 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
+  '@hummingbirdui/hummingbird@1.4.1(@popperjs/core@2.11.8)':
+    dependencies:
+      '@popperjs/core': 2.11.8
+
   '@img/colour@1.1.0':
     optional: true
 
@@ -2385,6 +2400,8 @@ snapshots:
       fastq: 1.20.3
 
   '@nolyfill/is-core-module@1.0.39': {}
+
+  '@popperjs/core@2.11.8': {}
 
   '@rtsao/scc@1.1.0': {}
 
