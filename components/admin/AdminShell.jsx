@@ -30,6 +30,21 @@ const groups = [
     ],
   },
   {
+    label: "Blog Management",
+    items: [
+      { href: "/admin/blog", label: "Overview", n: "17" },
+      { href: "/admin/blog/articles", label: "All Articles", n: "18" },
+      { href: "/admin/blog/new", label: "Create Article", n: "19" },
+      { href: "/admin/blog/generate", label: "AI Generator", n: "20" },
+      { href: "/admin/blog/topics", label: "Topic Research", n: "21" },
+      { href: "/admin/blog/categories", label: "Categories", n: "22" },
+      { href: "/admin/blog/tags", label: "Tags", n: "23" },
+      { href: "/admin/blog/schedule", label: "Schedule", n: "24" },
+      { href: "/admin/blog/automation", label: "Automation", n: "25" },
+      { href: "/admin/blog/history", label: "History", n: "26" },
+    ],
+  },
+  {
     label: "System",
     items: [
       { href: "/admin/nav", label: "Connect", n: "13" },
@@ -76,7 +91,11 @@ function AdminChrome({ children }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={cx("admin-link", pathname === item.href && "is-active")}
+                className={cx(
+                  "admin-link",
+                  (pathname === item.href || (item.href !== "/admin" && item.href !== "/admin/blog" && pathname.startsWith(`${item.href}/`)) || (item.href === "/admin/blog" && pathname === "/admin/blog")) &&
+                    "is-active",
+                )}
               >
                 <span>{item.n}</span>
                 {item.label}

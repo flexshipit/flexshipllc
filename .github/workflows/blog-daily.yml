@@ -1,0 +1,23 @@
+name: Daily blog automation
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger protected blog automation
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$JWT_SECRET" ]; then
+            echo "Set SITE_URL and JWT_SECRET repository secrets."
+            exit 1
+          fi
+          curl -fsS -X POST "$SITE_URL/api/blog/cron" \
+            -H "Authorization: Bearer $JWT_SECRET" \
+            -H "Content-Type: application/json"

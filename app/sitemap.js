@@ -1,8 +1,10 @@
+import { getPublishedSlugs } from "@/lib/blog/public";
 import { getContent } from "@/lib/content";
 import { routes } from "@/lib/site";
 
 export default async function sitemap() {
   const { cases, posts, site } = await getContent();
+  const blog = await getPublishedSlugs();
   const lastModified = "2026-12-19";
   const staticUrls = routes.map((path) => ({
     url: `${site.url}${path === "/" ? "" : path}`,
@@ -22,5 +24,17 @@ export default async function sitemap() {
     changeFrequency: "monthly",
     priority: 0.5,
   }));
-  return [...staticUrls, ...work, ...insights];
+  const journal = (blog.posts || []).map((slug) => ({
+    url: `${site.url}/blog/${slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
+  const blogCategories = (blog.categories || []).map((slug) => ({
+    url: `${site.url}/blog/category/${slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.4,
+  }));
+  return [...staticUrls, ...work, ...insights, ...journal, ...blogCategories];
 }
