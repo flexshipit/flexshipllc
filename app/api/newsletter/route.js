@@ -1,3 +1,5 @@
+import { addSubscriber } from "@/lib/inbox";
+
 export async function POST(request) {
   let body;
   try {
@@ -11,6 +13,6 @@ export async function POST(request) {
     return Response.json({ message: "Please enter a valid email address." }, { status: 400 });
   }
 
-  console.info("[newsletter]", email);
+  await addSubscriber(email);
   return Response.json({ message: "Thanks! You're on the list." });
 }

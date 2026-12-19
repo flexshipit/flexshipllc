@@ -2,12 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { cases, categories } from "@/lib/site";
+import { defaultContent } from "@/lib/defaults";
 import { cx } from "@/lib/cx";
 import Reveal from "./Reveal";
 
-export default function CaseStudies() {
-  const [filter, setFilter] = useState("dropshipping");
+export default function CaseStudies({
+  cases = defaultContent.cases,
+  categories = defaultContent.categories,
+  heading = defaultContent.workPage.homeHeading,
+}) {
+  const counted = categories.map((category) => ({
+    ...category,
+    count:
+      category.id === "all"
+        ? cases.length
+        : cases.filter((item) => item.category === category.id).length,
+  }));
+  const [filter, setFilter] = useState(counted.find((item) => item.id === "dropshipping")?.id || "all");
   const trackRef = useRef(null);
   const dragged = useRef(false);
 
@@ -58,10 +69,10 @@ export default function CaseStudies() {
       <div className="panel-dark mx-auto max-w-(--container-panel) overflow-hidden rounded-[2rem] bg-[url(/images/bg-2.png)] bg-size-[100%_100%] py-16 lg:pt-[4.25rem] lg:pb-[6.375rem]">
         <Reveal className="px-4 text-center">
           <h2 className="heading mx-auto mb-0 max-w-[80rem] text-[clamp(2rem,1.4rem+2vw,3.4375rem)] text-white">
-            Ecommerce stores, landing pages, and campaigns that turn traffic into orders.
+            {heading}
           </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-3 lg:mt-12 lg:gap-6" role="group" aria-label="Filter case studies">
-            {categories.map((category) => (
+            {counted.map((category) => (
               <button
                 key={category.id}
                 type="button"
@@ -112,7 +123,7 @@ export default function CaseStudies() {
                   {item.title}
                 </span>
                 <span
-                  className="absolute top-1/2 left-1/2 hidden size-[10.1875rem] -translate-1/2 place-items-center rounded-full bg-primary text-lg font-semibold tracking-[-0.03em] text-ink transition-[top,left] duration-300 ease-out group-data-featured/case:grid"
+                  className="absolute top-1/2 left-1/2 hidden size-[10.1875rem] -translate-1/2 place-items-center rounded-full bg-primary text-lg font-semibold tracking-[-0.03em] text-white transition-[top,left] duration-300 ease-out group-data-featured/case:grid"
                   data-case-cursor
                 >
                   See Details

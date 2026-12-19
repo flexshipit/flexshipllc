@@ -1,8 +1,9 @@
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
-export default function robots() {
+export default async function robots() {
+  const { site } = await getContent();
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: { userAgent: "*", allow: "/", disallow: "/admin" },
     sitemap: `${site.url}/sitemap.xml`,
   };
 }

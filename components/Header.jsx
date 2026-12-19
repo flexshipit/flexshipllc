@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { nav } from "@/lib/site";
+import { nav as fallbackNav, site as fallbackSite } from "@/lib/site";
 import { cx } from "@/lib/cx";
 import Icon from "./Icon";
 import Logo from "./Logo";
 
-export default function Header() {
+export default function Header({ nav = fallbackNav, site = fallbackSite }) {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState(null);
@@ -27,8 +27,8 @@ export default function Header() {
 
   return (
     <>
-      <header className="mx-auto flex max-w-(--container-page) items-center gap-6 px-5 py-6 md:px-10 xl:px-20 xl:py-[1.875rem]">
-        <Logo />
+      <header className="site-header mx-auto flex max-w-(--container-page) items-center gap-6 px-5 py-6 md:px-10 xl:px-20 xl:py-[1.875rem]">
+        <Logo site={site} />
 
         <nav className="ms-[3.25rem] hidden items-center gap-7 xl:flex" aria-label="Main">
           {nav.map((item) =>
@@ -116,9 +116,9 @@ export default function Header() {
             href="/contact"
             className="btn btn-sm btn-outline-neutral hidden h-[2.8125rem] px-7 whitespace-nowrap sm:inline-flex"
           >
-            Get started
+            {site.headerCta || "Get started"}
           </Link>
-          <a href="https://wa.me/8801815871871" className="btn btn-circle btn-neutral" aria-label="WhatsApp">
+          <a href={site.whatsapp} className="btn btn-circle btn-neutral" aria-label="WhatsApp">
             <Icon name="bell" size={22} />
           </a>
           <button
@@ -149,7 +149,7 @@ export default function Header() {
         style={mobileOpen ? { visibility: "visible" } : undefined}
       >
         <div className="offcanvas-header px-6 pt-6">
-          <Logo />
+          <Logo site={site} />
           <button
             type="button"
             className="btn btn-circle btn-outline-neutral ms-auto"
@@ -215,7 +215,7 @@ export default function Header() {
             className="btn btn-neutral mt-8 w-full shrink-0"
             onClick={() => setMobileOpen(false)}
           >
-            Get started
+            {site.headerCta || "Get started"}
           </Link>
         </div>
       </div>

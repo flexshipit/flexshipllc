@@ -1,7 +1,9 @@
-import { cases, posts, routes, site } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { routes } from "@/lib/site";
 
-export default function sitemap() {
-  const lastModified = "2026-12-15";
+export default async function sitemap() {
+  const { cases, posts, site } = await getContent();
+  const lastModified = "2026-12-19";
   const staticUrls = routes.map((path) => ({
     url: `${site.url}${path === "/" ? "" : path}`,
     lastModified,

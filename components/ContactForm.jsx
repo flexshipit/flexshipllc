@@ -1,15 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/lib/site";
+import { site as fallbackSite } from "@/lib/site";
 
-const lanes = [
-  { value: "llc", label: "LLC & brand" },
-  { value: "dropshipping", label: "Dropshipping" },
+const fallbackLanes = [
+  { value: "dropshipping", label: "US dropshipping" },
   { value: "marketing", label: "Digital marketing" },
+  { value: "web", label: "Web solutions" },
 ];
 
-export default function ContactForm({ defaultLane = "marketing" }) {
+export default function ContactForm({
+  defaultLane = "dropshipping",
+  site = fallbackSite,
+  copy = {},
+}) {
+  const lanes = copy.lanes?.length ? copy.lanes : fallbackLanes;
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -43,7 +48,7 @@ export default function ContactForm({ defaultLane = "marketing" }) {
     <form className="grid gap-5" onSubmit={onSubmit}>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-2.5 block text-sm font-semibold">Name</span>
+          <span className="mb-2.5 block text-sm font-semibold">{copy.nameLabel || "Name"}</span>
           <input
             name="name"
             required
@@ -52,7 +57,7 @@ export default function ContactForm({ defaultLane = "marketing" }) {
           />
         </label>
         <label className="block">
-          <span className="mb-2.5 block text-sm font-semibold">Email</span>
+          <span className="mb-2.5 block text-sm font-semibold">{copy.emailLabel || "Email"}</span>
           <input
             type="email"
             name="email"
@@ -62,13 +67,13 @@ export default function ContactForm({ defaultLane = "marketing" }) {
           />
         </label>
       </div>
-      <fieldset>
-        <legend className="mb-2.5 text-sm font-semibold">What do you need?</legend>
-        <div className="flex flex-wrap gap-2">
+      <fieldset className="min-w-0">
+        <legend className="float-none mb-2.5 w-full text-sm font-semibold">{copy.needLabel || "What do you need?"}</legend>
+        <div className="flex min-w-0 flex-wrap gap-2">
           {lanes.map((lane) => (
             <label
               key={lane.value}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-muted px-4 py-2 text-sm font-medium"
             >
               <input type="radio" name="lane" value={lane.value} defaultChecked={lane.value === defaultLane} />
               {lane.label}
@@ -77,17 +82,17 @@ export default function ContactForm({ defaultLane = "marketing" }) {
         </div>
       </fieldset>
       <label className="block">
-        <span className="mb-2.5 block text-sm font-semibold">Offer and market</span>
+        <span className="mb-2.5 block text-sm font-semibold">{copy.messageLabel || "Product and US market"}</span>
         <textarea
           name="message"
           required
           rows={5}
-          placeholder="Tell us the offer and the market."
-          className="form-control rounded-3xl border-transparent bg-white px-5 py-4 shadow-[0_0_0_1px_rgb(1_2_5/0.06)] focus:border-ink"
+          placeholder={copy.messagePlaceholder || "Tell us the product and the US market."}
+          className="form-control rounded-3xl border-transparent bg-muted px-5 py-4 shadow-[0_0_0_1px_rgb(1_2_5/0.06)] focus:border-ink"
         />
       </label>
       <button type="submit" className="btn btn-neutral w-full sm:w-[14.5625rem]" disabled={pending}>
-        {pending ? "Sending…" : "Send brief"}
+        {pending ? copy.sendingLabel || "Sending…" : copy.submitLabel || "Send brief"}
       </button>
       <p className="mb-0 min-h-5 text-sm text-subtle" role="status" aria-live="polite">
         {status}

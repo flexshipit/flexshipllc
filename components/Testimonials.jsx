@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { testimonials } from "@/lib/site";
+import { defaultContent } from "@/lib/defaults";
 import Icon from "./Icon";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-export default function Testimonials() {
+export default function Testimonials({ testimonials = defaultContent.testimonials }) {
   const [index, setIndex] = useState(0);
 
   function show(next) {
     setIndex((next + testimonials.length) % testimonials.length);
   }
+
+  if (!testimonials.length) return null;
 
   return (
     <section
@@ -28,7 +30,7 @@ export default function Testimonials() {
       <div className="grid" aria-live="polite">
         {testimonials.map((t, i) => (
           <figure
-            key={t.name}
+            key={`${t.name}-${i}`}
             className="col-start-1 row-start-1 mb-0 transition-opacity duration-500 data-hidden:pointer-events-none data-hidden:opacity-0"
             data-hidden={i !== index ? "" : undefined}
             aria-hidden={i !== index}
