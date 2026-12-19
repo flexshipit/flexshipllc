@@ -5,8 +5,12 @@ import PageHero from "@/components/PageHero";
 import { getContent } from "@/lib/content";
 
 export async function generateStaticParams() {
-  const { posts } = await getContent();
-  return posts.map((post) => ({ slug: post.slug }));
+  try {
+    const { posts } = await getContent();
+    return posts.map((post) => ({ slug: post.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }) {

@@ -6,8 +6,12 @@ import Icon from "@/components/Icon";
 import { getContent } from "@/lib/content";
 
 export async function generateStaticParams() {
-  const { cases } = await getContent();
-  return cases.map((item) => ({ slug: item.slug }));
+  try {
+    const { cases } = await getContent();
+    return cases.map((item) => ({ slug: item.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }) {
